@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="background.css">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Redirect to the login page if the user is not signed in
+    if (sessionStorage.getItem("loggedIn") !== "yes") {
+      window.location.href = "login.html";
+    }
+  </script>
+</head>
+<body>
+
+  <!-- 3D floating cubes background -->
+  <div class="bg" aria-hidden="true">
+    <div class="cube-wrap" style="--x:6%;--y:12%;--s:90px;--d:-0.5s;--f:7s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cube-wrap" style="--x:20%;--y:68%;--s:60px;--d:-1.2s;--f:6s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cube-wrap" style="--x:34%;--y:25%;--s:46px;--d:-2s;--f:8s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cube-wrap" style="--x:48%;--y:78%;--s:110px;--d:-0.8s;--f:9s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cube-wrap" style="--x:62%;--y:10%;--s:70px;--d:-2.4s;--f:7s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cube-wrap" style="--x:76%;--y:58%;--s:54px;--d:-1.6s;--f:6.5s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cube-wrap" style="--x:88%;--y:20%;--s:100px;--d:-0.2s;--f:8.5s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cube-wrap" style="--x:92%;--y:80%;--s:64px;--d:-2.8s;--f:7.5s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="cube-wrap" style="--x:4%;--y:46%;--s:50px;--d:-1.9s;--f:6s"><div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </div>
+
+
+  <header class="site-header">
+    <a href="#home" class="brand">
+      <span class="brand-mark">E</span>
+      <span>Employee System</span>
+    </a>
+    <nav>
+      <ul class="menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#employees">Employees</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#add">Add Employee</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="login.html" onclick="sessionStorage.removeItem('loggedIn')">Logout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>Manage your employees<br>simply and in an organized way</h1>
+        <p>A system to record, view, and organize your company's employee information in one place.</p>
+        <div class="hero-actions">
+          <a href="#employees" class="btn btn-primary">View Employee List</a>
+          <a href="#add" class="btn btn-outline">Add New Employee</a>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="summary-item">
+          <strong>48</strong>
+          <span>Total employees</span>
+        </div>
+        <div class="summary-item">
+          <strong>5</strong>
+          <span>Departments</span>
+        </div>
+        <div class="summary-item">
+          <strong>3</strong>
+          <span>New this month</span>
+        </div>
+        <div class="summary-item">
+          <strong>2</strong>
+          <span>On leave</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="employees" class="section">
+      <div class="section-head">
+        <div>
+          <h2>Employee List</h2>
+          <p class="lead">Information about employees currently working at the company.</p>
+        </div>
+
+        <form class="search" id="searchForm" role="search">
+          <input type="search" id="searchInput" placeholder="Search by employee name" aria-label="Search by employee name" autocomplete="off">
+          <button type="submit" class="btn btn-primary">Search</button>
+          <button type="button" id="clearSearch" class="btn btn-outline">Clear</button>
+        </form>
+      </div>
+
+      <p class="search-info" id="searchInfo" hidden></p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Name</th>
+              <th>Gender</th>
+              <th>Position</th>
+              <th>Department</th>
+              <th>Salary</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="employeeBody">
+            <tr class="emp-row">
+              <td>1</td>
+              <td>Sok Vichet</td>
+              <td>Male</td>
+              <td>General Manager</td>
+              <td>Administration</td>
+              <td>$1,200</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr class="emp-row">
+              <td>2</td>
+              <td>Chan Sophea</td>
+              <td>Female</td>
+              <td>Accountant</td>
+              <td>Finance</td>
+              <td>$800</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr class="emp-row">
+              <td>3</td>
+              <td>Heng Dara</td>
+              <td>Male</td>
+              <td>Web Developer</td>
+              <td>Technology</td>
+              <td>$950</td>
+              <td><span class="badge badge-active">Active</span></td>
+            </tr>
+            <tr class="emp-row">
+              <td>4</td>
+              <td>Kim Srey Neang</td>
+              <td>Female</td>
+              <td>HR Officer</td>
+              <td>Human Resources</td>
+              <td>$700</td>
+              <td><span class="badge badge-leave">On Leave</span></td>
+            </tr>
+            <tr class="emp-row">
+              <td>5</td>
+              <td>Leng Vuthy</td>
+              <td>Male</td>
+              <td>Marketing Executive</td>
+              <td>Marketing</td>
+              <td>$650</td>
+              <td><span class="badge badge-new">New</span></td>
+            </tr>
+            <tr id="noResult" hidden>
+              <td colspan="7">No employee name matches your search.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="departments" class="section section-tint">
+      <h2>Departments</h2>
+      <p class="lead">The company is organized into five main departments.</p>
+
+      <div class="dept-grid">
+        <article class="dept dept-admin">
+          <h3>Administration</h3>
+          <p>Manages documents and the daily operations of the company.</p>
+          <span class="dept-count">8 employees</span>
+        </article>
+        <article class="dept dept-finance">
+          <h3>Finance</h3>
+          <p>Responsible for accounting, payroll, and budgets.</p>
+          <span class="dept-count">6 employees</span>
+        </article>
+        <article class="dept dept-it">
+          <h3>Technology</h3>
+          <p>Develops and maintains computer systems and websites.</p>
+          <span class="dept-count">12 employees</span>
+        </article>
+        <article class="dept dept-hr">
+          <h3>Human Resources</h3>
+          <p>Recruits, trains, and supports employees.</p>
+          <span class="dept-count">5 employees</span>
+        </article>
+        <article class="dept dept-market">
+          <h3>Marketing</h3>
+          <p>Promotes the company and communicates with customers.</p>
+          <span class="dept-count">17 employees</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="add" class="section">
+      <h2>Add New Employee</h2>
+      <p class="lead">Fill in the information below, then click the save button.</p>
+
+      <form class="form" action="#" method="post">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input type="text" id="name" name="name" placeholder="Toun David" required>
+        </div>
+
+        <div class="field">
+          <label for="gender">Gender</label>
+          <select id="gender" name="gender">
+            <option>Male</option>
+            <option>Female</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input type="date" id="dob" name="dob">
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" placeholder="0312055967">
+        </div>
+
+        <div class="field">
+          <label for="position">Position</label>
+          <input type="text" id="position" name="position" placeholder="e.g. Accountant">
+        </div>
+
+        <div class="field">
+          <label for="department">Department</label>
+          <select id="department" name="department">
+            <option>Administration</option>
+            <option>Finance</option>
+            <option>Technology</option>
+            <option>Human Resources</option>
+            <option>Marketing</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="salary">Salary ($)</label>
+          <input type="number" id="salary" name="salary" min="0" placeholder="800">
+        </div>
+
+        <div class="field">
+          <label for="start">Start date</label>
+          <input type="date" id="start" name="start">
+        </div>
+
+        <div class="field field-wide">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="3" placeholder="House no., street, commune, district, province"></textarea>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Employee</button>
+          <button type="reset" class="btn btn-outline">Clear Form</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <h3>Employee System</h3>
+        <p>Welcome</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Email: toundavid777@gmail.com</p>
+        <p>Phone: 0312055967</p>
+        <p>Phnom Penh, Cambodia</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Employee System. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Search employees by name (filters the table as you type)
+    var input = document.getElementById("searchInput");
+    var rows = document.querySelectorAll("#employeeBody .emp-row");
+    var noResult = document.getElementById("noResult");
+    var info = document.getElementById("searchInfo");
+
+    function searchEmployees() {
+      var keyword = input.value.trim().toLowerCase();
+      var found = 0;
+
+      rows.forEach(function (row) {
+        var name = row.cells[1].textContent.toLowerCase();
+        var match = name.indexOf(keyword) !== -1;
+        row.hidden = !match;
+        if (match) { found++; }
+      });
+
+      noResult.hidden = found !== 0;
+      info.hidden = keyword === "";
+      info.textContent = found + ' result(s) for "' + input.value.trim() + '"';
+    }
+
+    input.addEventListener("input", searchEmployees);
+
+    document.getElementById("searchForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      searchEmployees();
+    });
+
+    document.getElementById("clearSearch").addEventListener("click", function () {
+      input.value = "";
+      searchEmployees();
+      input.focus();
+    });
+  </script>
+
+</body>
+</html>
